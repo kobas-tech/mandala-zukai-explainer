@@ -63,6 +63,8 @@ main{position:relative;display:grid;grid-template-columns:minmax(0,1fr);max-widt
 #side{padding:var(--s4) var(--page) var(--s6);background:var(--deep)}
 /* 流れを巡る向き */
 #way{display:flex;margin-bottom:var(--s2)}#way button{flex:1;min-height:3rem;padding:var(--s2);border:1px solid var(--gold);background:none}#way button:first-child{border-radius:1.5rem 0 0 1.5rem}#way button:last-child{border-radius:0 1.5rem 1.5rem 0;border-left:0}#way button[aria-pressed=true]{background:var(--ink);color:var(--sumi);font-weight:700}.steps{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s4)}.steps .next{margin-top:0}
+/* 「前」「次へ」。先頭のほう（top）は2列に固定し、「前」がない場面でも「次へ」の場所を変えない */
+.steps.top{display:grid;grid-template-columns:1fr 1fr;margin:0 0 var(--s3)}.steps.top .chip{text-align:center;padding-inline:var(--s2)}.steps.top .next{grid-column:2}.docked .steps.top,main:not(.docked) .steps.end{display:none}
 .row{display:flex;gap:var(--s3);overflow-x:auto;padding:var(--s1) 0 var(--s3);scrollbar-width:thin}
 .chip{flex:none;min-height:var(--target);padding:var(--s2) var(--s4);border-radius:1.5rem;border:1px solid var(--edge);background:transparent;max-width:100%;text-align:left}.row .chip{white-space:nowrap;max-width:none}
 .chip:hover{border-color:var(--gold)}.chip[aria-pressed=true],.next,.bk [data-home]{background:var(--gold);color:var(--sumi);border-color:var(--gold);font-weight:700}
