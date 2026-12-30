@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>古事記曼荼羅</title>
+<meta name="description" content="古事記の上つ巻を9つの場面に分け、曼荼羅になぞらえて3×3に並べた図。中央は天地がはじめて開けた天地開闢で、下の神生みから最後の山幸海幸まで、時計回りに物語の順に並ぶ。真ん中から外へも、外から真ん中へさかのぼる向きにも巡れる。場面を押すと大きくなり、神を押すと、その場面での役目と、ほかのどの場面に出てくるかがわかる。古事記の神話の流れ、Kojiki mandala。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><h1>古事記曼荼羅</h1><p>中央は天地がはじめて開けた「天地開闢」。まわりの8つの場面は、下の「神生み」から時計回りに物語の順に並ぶ。どちらの向きにも巡れる。</p></header>
+<main><svg id="m" role="group" aria-label="9つの曼荼羅"></svg><div id="side"><div class="bar"><button class="b" id="al">全体</button><button class="b" id="pv" aria-label="前の曼荼羅へ">前</button><button class="b p" id="nx">次へ</button></div><section id="card" aria-live="polite"></section></div></main>
+<footer id="ft"></footer>
+<script src="data.js"></script>
+<script src="making.js"></script>
+<script src="engine.js"></script>
+</body></html>

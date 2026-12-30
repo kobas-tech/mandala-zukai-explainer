@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>題名をここに</title>
+<meta name="description" content="このページが何か、何ができるか、見た目、別の呼び名を2〜4文で。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><h1>題名をここに</h1><p>同じ題材を描いた2枚の曼荼羅。「広がり」と「流れ」のボタンで切り替えられる。</p></header>
+<div id="hall"></div>
+<!-- 広がりの図と流れの図を、それぞれの engine.js で描いてから、hall.js が受け取って見せる。順番を変えない -->
+<script src="hirogari.js"></script>
+<script src="nagare.js"></script>
+<script src="futatsu.js"></script>
+<script src="draw.js"></script>
+<script>Draw.ready('hirogari')</script>
+<script src="hirogari-engine.js"></script>
+<script>Draw.keep('hirogari');Draw.ready('nagare')</script>
+<script src="nagare-engine.js"></script>
+<script>Draw.keep('nagare')</script>
+<script src="hall.js"></script>
+</body></html>

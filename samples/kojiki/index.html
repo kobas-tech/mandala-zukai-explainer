@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>古事記曼荼羅</title>
+<meta name="description" content="古事記の上つ巻に出てくる主な59柱の神を、曼荼羅になぞらえて並べた関係図。中心は最初に成った天之御中主神で、外へ行くほど物語にあとから出てくる。神をタップすると親子、夫婦、遣わした神などの線が光り、説明が出る。国生み、天の石屋、国譲り、天孫降臨などの場面を順に見られる。古事記の神々、神話の相関図、Kojiki mandala。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><h1>古事記曼荼羅</h1><p>中心は最初に成った天之御中主神。外へ行くほど、物語にあとから出てくる神になる。</p></header>
+<main>
+<div id="stage"><svg id="map" role="group" aria-label="曼荼羅形式の関係図"></svg>
+<div class="zoom"><button id="zo" aria-label="縮小">−</button><button id="zi" aria-label="拡大">＋</button><button id="za">全体</button></div></div>
+<section id="side"><div class="row" id="scenes" aria-label="順番に見る"></div><div id="card" aria-live="polite"></div></section>
+</main>
+<section class="low"><h2>名前から探す</h2><input id="q" type="search" placeholder="名前で検索" aria-label="名前で検索" autocomplete="off"><div id="index"></div>
+<div class="notes" id="notes"></div></section>
+<script src="data.js"></script>
+<script src="making.js"></script>
+<script src="engine.js"></script>
+</body></html>

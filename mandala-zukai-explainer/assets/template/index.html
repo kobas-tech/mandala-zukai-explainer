@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>題名をここに</title>
+<meta name="description" content="このページが何か、何ができるか、見た目、別の呼び名を2〜4文で。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><h1>題名をここに</h1><p>中心が何で、外へ行くほど何が変わるのかを1〜2文で。</p></header>
+<main>
+<div id="stage"><svg id="map" role="group" aria-label="曼荼羅形式の関係図"></svg>
+<div class="zoom"><button id="zo" aria-label="縮小">−</button><button id="zi" aria-label="拡大">＋</button><button id="za">全体</button></div></div>
+<section id="side"><div class="row" id="scenes" aria-label="順番に見る"></div><div id="card" aria-live="polite"></div></section>
+</main>
+<section class="low"><h2>名前から探す</h2><input id="q" type="search" placeholder="名前で検索" aria-label="名前で検索" autocomplete="off"><div id="index"></div>
+<div class="notes" id="notes"></div></section>
+<script src="data.js"></script>
+<script src="making.js"></script>
+<script src="engine.js"></script>
+</body></html>

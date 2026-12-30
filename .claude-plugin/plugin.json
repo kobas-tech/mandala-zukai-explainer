@@ -1,0 +1,8 @@
+{
+  "name": "mandala-zukai-explainer",
+  "description": "登場するものと関係が多い題材を、曼荼羅の形をした触って動かせる図で説明する",
+  "author": { "name": "KOBAS" },
+  "homepage": "https://github.com/kobas-tech/mandala-zukai-explainer",
+  "license": "MIT",
+  "skills": ["./mandala-zukai-explainer"]
+}

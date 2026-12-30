@@ -1,0 +1,12 @@
+{
+  "name": "kobas-tech",
+  "description": "曼荼羅の形をした触って動かせる図で説明するスキル",
+  "owner": { "name": "KOBAS" },
+  "plugins": [
+    {
+      "name": "mandala-zukai-explainer",
+      "source": "./",
+      "description": "登場するものと関係が多い題材を、曼荼羅の形をした触って動かせる図で説明する"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+/* mandala-zukai-explainer | Copyright (c) 2026 KOBAS | MIT License https://opensource.org/license/mit */
+/* 色はここが標準の値。題材に合わせて変えるときは、data.js の colors に書く（ここは変えない） */
+:root{--bg:#4a1215;--deep:#360b0f;--ink:#fff3dc;--soft:#eccfb0;--gold:#efc15a;--moon:#fff6e2;--sumi:#2b1512;--edge:#a5633f;--focus:#ffffff;--act:#4fd0bb;--actOn:#7be3d2;--actInk:#06231f;
+--square:#a92a1c;--paper:#fff0cf;--band1:#2f7f6b;--band2:#d8a63a;--rim:#5a1420;--flower:#f2a08a;--line:#ffe7b0;--twin:#f8dc94;--sketch:#f3d7a4}
+/* 書体は端末にあるものを左から順に使う。外から読み込まない。明朝がない端末ではゴシックになる */
+:root{color-scheme:dark;--min:"Hiragino Mincho ProN","Yu Mincho","YuMincho","BIZ UDPMincho","BIZ UDPMincho Medium","Noto Serif CJK JP","Noto Serif JP","IPAexMincho","MS PMincho",serif;--font:"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,"BIZ UDPGothic","Yu Gothic","Noto Sans CJK JP","Noto Sans JP",sans-serif;
+/* 余白は 4 8 12 16 24 32 48px、文字は 題名34（狭い画面では28） 見出し22 本文17 補足15 だけを使う。rem なので、端末の文字を大きくする設定にも合う */
+--s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.5rem;--s6:2rem;--s7:3rem;--title:800 1.75rem/2.25rem var(--min);--h2:800 1.375rem/2rem var(--min);--h3:700 1.0625rem/1.75rem var(--min);--body:400 1.0625rem/1.75rem var(--font);--sub:400 .9375rem/1.5rem var(--font);--target:2.75rem;--measure:42.5rem;--page:var(--s4)}
+/* 幅の区切りは 600 840 1200px。em なので、文字が大きいときは早めに1列になる */
+@media(min-width:37.5em){:root{--page:var(--s5);--title:800 2.125rem/2.75rem var(--min)}}@media(min-width:75em){:root{--page:var(--s6)}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--body);overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0}h1{font:var(--title)}h2{font:var(--h2)}h3{font:var(--h3)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;text-wrap:balance}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 長いURLが横にはみ出さないようにする */
+header p,#card,.notes,footer{overflow-wrap:anywhere}
+/* 「作る様子を見る」は題名の横。題名が長いときは次の行に下がる */
+header{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s3);max-width:1400px;margin:auto;padding:var(--s4) var(--page) var(--s3)}header h1{flex:1 1 auto}header::after{content:"";flex:1 0 100%;order:1}header p{order:2;max-width:var(--measure);font:var(--sub);color:var(--soft)}
+main{position:relative;display:grid;grid-template-columns:minmax(0,1fr);max-width:1400px;margin:auto}
+/* 図。高さは、題名の下から窓の下まで（--top は engine.js が測る） */
+#stage{position:relative;height:min(108vw,78vh);height:min(108vw,78svh);overflow:hidden}
+#map{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}#map.in{touch-action:none}
+.zoom{position:absolute;right:var(--s3);top:var(--s1);display:flex;gap:var(--s3)}
+.zoom button{min-width:var(--target);min-height:var(--target);border:1px solid var(--gold);border-radius:1.5rem;background:var(--deep);padding:var(--s1) var(--s3)}.zoom .far{background:var(--gold);color:var(--sumi);font-weight:700}
+/* 狭い画面では、門の円に重ならないよう、間を詰めて右上に収める。文字がとても大きいときは図の上に出す */
+@media(max-width:37.49em){.zoom{right:var(--s2);gap:var(--s2)}.zoom button{padding:var(--s1)}.zoom .far{padding-inline:var(--s3)}}@media(max-width:20em){#stage{height:auto;display:flex;flex-direction:column-reverse}#map{height:108vw}.zoom{position:static;justify-content:flex-end;padding:var(--s2)}}
+/* 図の中 */
+/* 図の字。大きさを変えるたびに全部の字を組み直さないようにする（スマホで、広げる動きと作る様子が軽くなる） */
+#map text{text-rendering:geometricPrecision}
+.g{cursor:pointer;transition:opacity .25s}.g:focus{outline:none}.g:focus-visible circle:first-child{stroke:var(--focus);stroke-width:8}
+.g text{font-family:var(--min);font-weight:700;fill:var(--sumi);text-anchor:middle}
+.e{fill:none;stroke:var(--line);stroke-width:1.3;opacity:.2;transition:opacity .25s}
+.on .g{opacity:.2}.on .g.hit{opacity:1}.on .e{opacity:.03}.on .e.hit{opacity:1;stroke-width:5;stroke:var(--c);stroke-dasharray:var(--d,none);stroke-linecap:round}
+.g.sel circle:first-child{fill:var(--gold)}.g.twin circle:first-child{fill:var(--twin);stroke-width:9}
+.rim{font-family:var(--min);font-weight:800;fill:var(--moon);font-size:33px;text-anchor:middle}
+.nz{font-family:var(--min);font-weight:700;fill:var(--soft);font-size:var(--f);pointer-events:none}
+.pl{font-family:var(--min);font-weight:800;fill:var(--sumi);text-anchor:middle}
+/* 説明 */
+#side{padding:var(--s4) var(--page) var(--s6);background:var(--deep)}
+.row{display:flex;gap:var(--s3);overflow-x:auto;padding:var(--s1) 0 var(--s3);scrollbar-width:thin}
+.chip{flex:none;min-height:var(--target);padding:var(--s2) var(--s4);border-radius:1.5rem;border:1px solid var(--edge);background:transparent;max-width:100%;text-align:left}.row .chip{white-space:nowrap;max-width:none}
+.chip:hover{border-color:var(--gold)}.chip[aria-pressed=true],.next,.bk [data-home]{background:var(--gold);color:var(--sumi);border-color:var(--gold);font-weight:700}
+.next{margin-top:var(--s4)}.bk{display:flex;flex-wrap:wrap;gap:var(--s3);margin-bottom:var(--s4)}
+#card .yomi{font:var(--sub);color:var(--soft)}#card .desc{max-width:var(--measure);margin:var(--s2) 0 var(--s4)}#card dl{display:grid;gap:var(--s4)}
+#card dt{font:var(--sub);color:var(--soft);display:flex;align-items:center;gap:var(--s2)}
+#card dt i{width:26px;height:0;border-top:4px solid}#card dd{margin:var(--s1) 0 0;display:flex;flex-wrap:wrap;gap:var(--s3)}
+.chip small{font:var(--sub);margin-left:var(--s2)}
+.tw{border:1px solid var(--gold);border-radius:12px;padding:var(--s3) var(--s4);margin-bottom:var(--s4)}.tw p{margin-top:var(--s2);font:var(--sub)}.tw b{display:block;color:var(--gold)}.tw .chip{display:block;margin-bottom:var(--s1)}
+@media(min-width:900px){.nz{font-size:calc(var(--f)*.7)}}
+@media(min-width:52.5em){main{grid-template-columns:minmax(0,1fr) 20rem;padding:0 var(--page);gap:var(--s5)}#stage,#side{height:calc(100vh - var(--top,120px) - 1rem);min-height:320px}#side{padding:var(--s4);border-radius:16px;overflow-y:auto}.row{flex-wrap:wrap}}@media(min-width:75em){main{grid-template-columns:minmax(0,1fr) 26rem}}
+/* 狭い画面で選んだとき（main.docked）。図を上、説明を下に置き、窓いっぱいに見せる。横向きでは左右に置く。並べるかどうかは JS が決める */
+.shut,.bk .next,.bk i{display:none}.bk i{font-style:normal}main.docked{--cut:min(105vw,52vh)}@supports (height:1svh){main.docked{--cut:min(105vw,52svh)}}
+.docked #stage{position:fixed;z-index:5;left:0;top:0;width:100%;height:var(--cut);min-height:0;max-height:none;border-radius:0;background-color:var(--bg)}.docked #side{position:fixed;z-index:5;left:0;right:0;top:var(--cut);bottom:0;height:auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-radius:0;border-top:1px solid var(--gold);padding:0 var(--page) var(--s5)}.docked .bk{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:var(--s2);background:var(--deep)}.docked .shut{display:block;flex:none;margin-left:auto;padding:var(--s1)}.docked .shut{min-width:var(--target);border-color:var(--gold)}
+@media(orientation:landscape) and (max-height:30em){.docked #stage{width:50%;height:100%}.docked #side{left:50%;top:0;border-top:0;border-left:1px solid var(--gold)}}
+.docked .bk{padding:var(--s2) 0;margin:0}.docked .bk span,.docked #scenes,.docked #way{display:none}.docked .bk .chip{min-width:var(--target);padding-inline:var(--s3)}.docked .bk i{display:inline}.docked .bk .next{display:block;margin:0}
+.docked #map{touch-action:none}@media(max-width:20em){.docked #map{flex:1;height:auto;min-height:0}}
+@media(max-width:20em){.docked .bk{position:static;gap:var(--s1)}.docked .bk .chip{padding-inline:var(--s2)}}
+/* 名前から探す、注記 */
+.low{max-width:1400px;margin:auto;padding:var(--s6) var(--page) var(--s7)}.low h2{margin-bottom:var(--s3)}
+#q{display:block;width:100%;max-width:26rem;min-height:3rem;border-radius:1.5rem;border:1px solid var(--gold);background:var(--deep);padding:var(--s2) var(--s4);margin-bottom:var(--s5)}
+#q::placeholder{color:var(--soft);opacity:1}
+#index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:var(--s5) var(--s6)}
+#index h3{margin-bottom:var(--s2);display:flex;align-items:center;gap:var(--s2)}#index h3 i{width:16px;height:16px;border-radius:50%;background:var(--moon);border:4px solid}
+#index div div{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.notes{margin-top:var(--s6);color:var(--soft);max-width:var(--measure);font:var(--sub)}.notes p+p{margin-top:var(--s2)}
+/* 押すと開く「この図について・出典」 */
+.notes details{margin-top:var(--s4);border-top:1px solid;border-color:var(--soft)}@supports (color:color-mix(in srgb,red 50%,blue)){.notes details{border-color:color-mix(in srgb,var(--soft) 35%,transparent)}}.notes summary{min-height:var(--target);padding:var(--s3) 0;cursor:pointer;color:var(--ink)}
+.notes details h3{margin:var(--s4) 0 var(--s1)}.notes details ul{list-style:none;padding:0}.notes li a{display:inline-block;padding:var(--s3) 0;color:var(--gold);text-underline-offset:3px}.notes li small{display:block;font:var(--sub);padding-bottom:var(--s2)}
+
+/* 作る様子を見る（making.js） */
+.making-go{flex:none;min-height:var(--target);padding:var(--s2) var(--s4);border:0;border-radius:1.5rem;background:var(--act);color:var(--actInk);font-weight:700}.making-go:hover{background:var(--actOn)}
+.making-bar{display:flex;flex-wrap:wrap;gap:var(--s3);padding-bottom:var(--s3)}.making-bar p{flex:1 0 100%;font:var(--h2);overflow-wrap:anywhere}.making-bar small{display:block;font:var(--sub);color:var(--gold)}
+.making-bar button{min-height:var(--target);padding:var(--s2) var(--s4);border-radius:1.5rem;border:1px solid var(--gold);background:transparent}.making-bar button[aria-pressed=true]{background:var(--gold);color:var(--deep);font-weight:700}
+.is-making .zoom{visibility:hidden}.is-making #scenes{display:none}.making{pointer-events:none}.making .e.lit{opacity:.9;stroke-width:4;stroke:var(--c);stroke-dasharray:var(--d,none);stroke-linecap:round}
+.making .yet{display:none}.making .come{animation:come .5s}@keyframes come{from{opacity:0}}
+.guide{fill:none;stroke:var(--sketch);stroke-width:2;opacity:.6}.guide *{stroke-dasharray:1;animation:guide 2.2s ease-out}@keyframes guide{from{stroke-dashoffset:1}}
