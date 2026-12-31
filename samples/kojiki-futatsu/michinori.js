@@ -19,7 +19,7 @@ const KONGOKAI={
     ['山と海の神','oyama owata wata3 sumi sakuya iwa toyotama tamayori'],['火・風・食べ物の神','shina oge kagu'],
     ['須佐之男と出雲','susa takiri kushi uka okuni suseri yakami nuna sukuna koto mina shita']].flatMap(([n,l])=>l.split(' ').map(k=>[k,['',n]]))),
   cells:[
-    {name:'天地開闢',when:'物語の1番目',desc:'天地がはじめて開けた場面。高天原に最初に成ったのが天之御中主神で、続いて別天つ神の四柱と、神世七代が現れる。',
+    {id:'minaka',name:'天地開闢',when:'物語の1番目',desc:'天地がはじめて開けた場面。高天原に最初に成ったのが天之御中主神で、続いて別天つ神の四柱と、神世七代が現れる。',
       back:'さかのぼって着くのは、天地がはじめて開けたとき。高天原に最初に成ったのが天之御中主神で、続いて別天つ神の四柱と、神世七代が現れた。',items:[
       {key:'minaka',label:'天之|御中主',name:'天之御中主神',text:'最初に成った。造化の三神の一柱。身を隠し、上つ巻のほかの場面には出てこない。'},
       {key:'takami',label:'高御産|巣日',name:'高御産巣日神',text:'2番目に成った。あとの国譲りと天孫降臨で、天照大御神と並んで指図する。',back:'2番目に成った。国譲りと天孫降臨で、天照大御神と並んで指図していた神。'},
