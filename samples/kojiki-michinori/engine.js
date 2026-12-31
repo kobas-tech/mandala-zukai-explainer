@@ -1,5 +1,5 @@
 // mandala-zukai-explainer | Copyright (c) 2026 KOBAS | MIT License https://opensource.org/license/mit
-// 流れの曼荼羅のエンジン。手本は金剛界曼荼羅（九会）。中身は data.js（KONGOKAI）に書く。ふつうはこのファイルを変えない。
+// 道のりの曼荼羅のエンジン。手本は金剛界曼荼羅（九会）。中身は data.js（KONGOKAI）に書く。ふつうはこのファイルを変えない。
 {
 const X=KONGOKAI,T=X.groups||{},esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]),bad=[];
 // 9つの置き場所。中央から下へ降り、時計回りに右下まで。order:'up' なら逆からたどる
@@ -48,7 +48,7 @@ const li=(i,j,d,on)=>`<li class="${on?'on':''}"><button class="r" data-k="${i}" 
 const ds=[...svg.querySelectorAll('.d')],clr=()=>{svg.classList.remove('sel');ds.forEach(g=>g.classList.remove('h','s'))};
 const foc=()=>{ds.forEach(g=>g.setAttribute('tabindex',+g.dataset.k===cur?0:-1));svg.classList.toggle('all',cur<0);svg.classList.toggle('in',cur>=0);$('pv').disabled=cur<0;$('nx').textContent=cur<0?'「'+K[step()][1]+'」から見る':has(step())?'次へ：'+K[step()][1]:'全体へ戻る'};
 const intro=()=>dir>0?[X.introTitle,X.intro]:[X.back?.introTitle,X.back?.intro||[`「${K[8][1]}」から始まり、逆の順にたどって、「${K[0][1]}」で終わる。`]];
-const all=()=>{dock(false);cur=on=-1;clr();foc();go([0,0,W,HT]);$('card').innerHTML=`<h2>${esc(intro()[0]||NM[way()])}</h2>${(intro()[1]||[]).map(t=>`<p class="t">${esc(t)}</p>`).join('')}<h3>巡る順</h3><p class="n">図の山形はこの順を示すもので、原因と結果を示すものではない。</p><ul>${ord().map(i=>[K[i],i]).map(([k,i])=>`<li><button class="r" data-c="${i}">${esc(k[1])}<small>${k[2]}${k[5]?'・'+esc(k[5]):''}</small></button></li>`).join('')}</ul>`;$('side').scrollTop=0};
+const all=()=>{dock(false);cur=on=-1;clr();foc();go([0,0,W,HT]);$('card').innerHTML=`<h2>${esc(intro()[0]||NM[way()])}</h2>${(intro()[1]||[]).map(t=>`<p class="t">${esc(t)}</p>`).join('')}<h3>巡る順</h3><p class="n">${esc(X.wayNote||'図の山形はこの順を示すもので、原因と結果を示すものではない。')}</p><ul>${ord().map(i=>[K[i],i]).map(([k,i])=>`<li><button class="r" data-c="${i}">${esc(k[1])}<small>${k[2]}${k[5]?'・'+esc(k[5]):''}</small></button></li>`).join('')}</ul>`;$('side').scrollTop=0};
 const open=i=>{dock(true);cur=i;on=-1;clr();foc();const k=K[i],[x,y]=pos(k);go([x-S/2-8,y-S/2-8,S+16,S+16]);const it=items(k),n=k[7].length;
 $('card').innerHTML=`<p class="bk"><button class="b p" data-all>← 全体に戻る</button></p><h2>${esc(k[1])}</h2><p class="k">${k[2]}${k[5]?'・'+esc(k[5]):''}</p><p class="t">${esc(say(k[6],k[9]))}</p>${dir<0&&!k[9]?`<p class="n">この文は「${NM[way()==='in'?'out':'in']}」の順で書いてある。</p>`:''}${has(i+dir)?'':`<p class="bk"><button class="b" data-way="${way()==='in'?'out':'in'}">ここから${way()==='in'?'外':'真ん中'}へたどる</button></p>`}<h3>${esc((i===CE?X.centerHead:X.itemHead)||'登場するもの')}</h3><ul>${it.slice(0,n).map((d,j)=>li(i,j,d)).join('')}</ul>${it.length>n?`<h3>四隅${X.cornerHead?'：'+esc(X.cornerHead):''}</h3><ul>${it.slice(n).map((d,j)=>li(i,n+j,d)).join('')}</ul>`:''}`;$('side').scrollTop=0};
 const pick=(i,j)=>{if(cur!==i)open(i);dock(true);clr();on=j;const k=K[i],d=items(k)[j],t=k[7][j]?.[0]||'';svg.classList.add('sel');ds.forEach(g=>{const me=+g.dataset.k===i&&+g.dataset.j===j;g.classList.toggle('s',me);g.classList.toggle('h',me||!!t&&g.dataset.t===t)});

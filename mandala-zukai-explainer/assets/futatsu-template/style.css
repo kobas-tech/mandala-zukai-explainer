@@ -1,8 +1,8 @@
 /* mandala-zukai-explainer | Copyright (c) 2026 KOBAS | MIT License https://opensource.org/license/mit */
-/* 色はここが標準の値。図の色は hirogari.js と nagare.js の colors、部屋の色は futatsu.js の colors で変える（ここは変えない）。ページの色は広がりの図に合わせる */
+/* 色はここが標準の値。図の色は hirogari.js と michinori.js の colors、部屋の色は futatsu.js の colors で変える（ここは変えない）。ページの色は広がりの図に合わせる */
 :root,#draw{--bg:#4a1215;--deep:#360b0f;--ink:#fff3dc;--soft:#eccfb0;--gold:#efc15a;--moon:#fff6e2;--sumi:#2b1512;--edge:#a5633f;--focus:#ffffff;--act:#4fd0bb;--actOn:#7be3d2;--actInk:#06231f;
 --square:#a92a1c;--paper:#fff0cf;--band1:#2f7f6b;--band2:#d8a63a;--rim:#5a1420;--flower:#f2a08a;--line:#ffe7b0;--twin:#f8dc94;--sketch:#f3d7a4}
-#west,#draw.nagare{--bg:#2a1233;--deep:#1f0b27;--ink:#fbf3e3;--soft:#d5c3d8;--gold:#e6bd62;--moon:#fbf3e3;--sumi:#2a1233;--edge:#85618f;--focus:#ffffff;--act:#4fd0bb;--actOn:#7be3d2;--actInk:#06231f;--rule:#4a2b55;--mark:#3b1c48;--list:#eadfec;
+#west,#draw.michinori{--bg:#2a1233;--deep:#1f0b27;--ink:#fbf3e3;--soft:#d5c3d8;--gold:#e6bd62;--moon:#fbf3e3;--sumi:#2a1233;--edge:#85618f;--focus:#ffffff;--act:#4fd0bb;--actOn:#7be3d2;--actInk:#06231f;--rule:#4a2b55;--mark:#3b1c48;--list:#eadfec;
 --silver:#cfd6de;--frame:#7a2c3a;--cell:#4a2058;--core:#6a2740;--disc:#3a1847;--petal:#4f2660;--red:#e2593c;--guest:#dfe5eb;--guestEdge:#8fa0b3;--sketch:#e9d6a8}
 /* 部屋の色 */
 :root{--veil:#1d0509;--void:#120709;--room:#4f301f;--side:#5b3a26;--floor:#3b2417;--floorLine:#432a1b;--ceil:#3a2418;--wall:#7a5236;--mat:#2a1512;--rail:#b98a3c;--rule:#6b2a2a}
@@ -53,7 +53,7 @@ main{position:relative;display:grid;grid-template-columns:minmax(0,1fr);max-widt
 #east text{font-family:var(--min)}#east .g{cursor:pointer}#east .g text{font-weight:700;fill:var(--sumi);text-anchor:middle}
 #east .e{fill:none;stroke:var(--line);stroke-width:1.3;opacity:.2}#east .rim{font-weight:800;fill:var(--moon);font-size:33px;text-anchor:middle}#east .pl{font-weight:800;fill:var(--sumi);text-anchor:middle}
 #east .on .g{opacity:.2}#east .on .g.hit{opacity:1}#east .on .e{opacity:.03}#east .on .e.hit{opacity:1;stroke-width:5;stroke:var(--c);stroke-dasharray:var(--d,none);stroke-linecap:round}#east .g.sel circle:first-child{fill:var(--gold)}
-/* 流れの図。離れて見るときは場面の名前、近づくと円の名前を出す */
+/* 道のりの図。離れて見るときは場面の名前、近づくと円の名前を出す */
 #west text{font-family:var(--min);text-anchor:middle;fill:var(--sumi);font-weight:800}#west .st{fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 #west .c{cursor:pointer}#west .big{pointer-events:none;fill:var(--ink);stroke:var(--deep);stroke-width:16px;paint-order:stroke;stroke-linejoin:round}
 #west .far .d text,#west .far .hub text{opacity:0}#west :not(.far)>.c .big{opacity:0}
@@ -61,7 +61,7 @@ main{position:relative;display:grid;grid-template-columns:minmax(0,1fr);max-widt
 /* 説明 */
 .seen{border:1px solid var(--gold);border-radius:12px;padding:var(--s3) var(--s4);margin-bottom:var(--s4)}.seen h3{color:var(--gold);margin-bottom:var(--s2)}.seen p{font:var(--sub)}.seen ul{list-style:none;padding:0}.seen li{padding:var(--s2) 0}.seen li+li{border-top:1px solid var(--rule)}.seen li p{margin-top:var(--s1)}
 #side{padding:var(--s4) var(--page) var(--s6);background:var(--deep)}
-/* 流れを巡る向き */
+/* 道のりを巡る向き */
 #way{display:flex;margin-bottom:var(--s2)}#way button{flex:1;min-height:3rem;padding:var(--s2);border:1px solid var(--gold);background:none}#way button:first-child{border-radius:1.5rem 0 0 1.5rem}#way button:last-child{border-radius:0 1.5rem 1.5rem 0;border-left:0}#way button[aria-pressed=true]{background:var(--ink);color:var(--sumi);font-weight:700}.steps{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s4)}.steps .next{margin-top:0}
 /* 「前」「次へ」。先頭のほう（top）は2列に固定し、「前」がない場面でも「次へ」の場所を変えない */
 .steps.top{display:grid;grid-template-columns:1fr 1fr;margin:0 0 var(--s3)}.steps.top .chip{text-align:center;padding-inline:var(--s2)}.steps.top .next{grid-column:2}.docked .steps.top,main:not(.docked) .steps.end{display:none}

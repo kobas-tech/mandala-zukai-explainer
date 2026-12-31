@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>古事記曼荼羅</title>
-<meta name="description" content="古事記の上つ巻を描いた2枚の曼荼羅風の図をいっしょに見るページ。神々の並びを見せる広がりの曼荼羅と、9つの場面を順に見せる流れの曼荼羅をボタンで切り替えられ、選んだ神がもう一方のどこにいるかもわかる。別のモードでは、向かい合う東西の壁に2枚を掛け、真ん中に立って360度見回せる。両界曼荼羅の掛け方にならった古事記の図。">
+<meta name="description" content="古事記の上つ巻を描いた2枚の曼荼羅風の図をいっしょに見るページ。神々の並びを見せる広がりの曼荼羅と、9つの場面を順に見せる道のりの曼荼羅をボタンで切り替えられ、選んだ神がもう一方のどこにいるかもわかる。別のモードでは、向かい合う東西の壁に2枚を掛け、真ん中に立って360度見回せる。両界曼荼羅の掛け方にならった古事記の図。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="style.css">
 </head><body>
 <header><h1>古事記曼荼羅</h1><p>同じ神々を描いた2枚の曼荼羅。切り替えて見ることも、真ん中に立って360度見回すこともできる。</p></header>
 <div id="hall"></div>
-<!-- 広がりの図と流れの図を、それぞれの engine.js で描いてから、hall.js が受け取って見せる。順番を変えない -->
+<!-- 広がりの図と道のりの図を、それぞれの engine.js で描いてから、hall.js が受け取って見せる。順番を変えない -->
 <script src="hirogari.js"></script>
-<script src="nagare.js"></script>
+<script src="michinori.js"></script>
 <script src="futatsu.js"></script>
 <script src="draw.js"></script>
 <script>Draw.ready('hirogari')</script>
 <script src="hirogari-engine.js"></script>
-<script>Draw.keep('hirogari');Draw.ready('nagare')</script>
-<script src="nagare-engine.js"></script>
-<script>Draw.keep('nagare')</script>
+<script>Draw.keep('hirogari');Draw.ready('michinori')</script>
+<script src="michinori-engine.js"></script>
+<script>Draw.keep('michinori')</script>
 <script src="hall.js"></script>
 </body></html>
