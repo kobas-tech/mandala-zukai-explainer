@@ -45,6 +45,7 @@
 - **Codex**：フォルダごと `~/.agents/skills/` に置きます（[説明](https://learn.chatgpt.com/docs/build-skills)）。
 - **GitHub Copilot CLI**：フォルダごと `~/.agents/skills/` か `~/.copilot/skills/` に置きます（[説明](https://docs.github.com/ja/copilot/how-tos/copilot-cli/customize-copilot/add-skills)）。
 - **Claude Code**：フォルダごと `~/.claude/skills/` に置きます（[説明](https://code.claude.com/docs/en/skills)）。
+- **Claudeのアプリ**：「Customize」の「Plugins」で「Add marketplace」を選び、`kobas-tech/mandala-zukai-explainer` と入力します（[説明](https://claude.com/docs/cowork/guide/plugins)）。
 - **claude.ai**：フォルダをZIPにして、スキルとしてアップロードします。コード実行を有効にしておく必要があります（[説明](https://support.claude.com/en/articles/12512180-use-skills-in-claude)）。
 - **スキルの置き場所がないAI**：フォルダを渡し、「`SKILL.md` を読んで、そのとおりに進めて」と頼みます。
 
