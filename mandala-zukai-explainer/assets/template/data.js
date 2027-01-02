@@ -7,6 +7,7 @@ const MANDALA={
   // colors:{bg:'#4a1215',gold:'#efc15a'},
   // 角度の区画。0が真上、時計回り。labelは円の外周に出る
   sectors:{in:{label:'地球の仲間',angle:0},gas:{label:'ガスの惑星',angle:110},ice:{label:'氷の惑星',angle:240}},
+  // 輪の代わりに四角い囲みで並べるときは、sectors をやめて areas を書く（references/hirogari.md の「四角い囲み」）
   // 四隅の札（4字前後、|で改行）。中身のある隅だけ使う
   corners:{tr:'探査機',bl:'小天体'},
   nodes:[
