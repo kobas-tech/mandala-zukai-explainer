@@ -58,8 +58,10 @@ main{position:relative;display:grid;grid-template-columns:minmax(0,1fr);max-widt
 #west .c{cursor:pointer}#west .big{pointer-events:none;fill:var(--ink);stroke:var(--deep);stroke-width:16px;paint-order:stroke;stroke-linejoin:round}
 #west .far .d text,#west .far .hub text{opacity:0}#west :not(.far)>.c .big{opacity:0}
 #west .on .d,#west .on .hub{opacity:.25}#west .on .hit{opacity:1}#west .far.on .c:not(.has) .big{opacity:.35}#west .far.on .hit circle,#west .hit.sel circle{fill:var(--gold)}#west .c.now .bd{stroke:var(--focus);stroke-width:9}
+/* 広がりを見ているあいだは、道のりを巡るためのボタン（向き、場面、前、次へ）を出さない */
+main[data-view=hirogari] :is(#way,#scenes,.steps,.next,[data-way]){display:none!important}
 /* 説明 */
-.seen{border:1px solid var(--gold);border-radius:12px;padding:var(--s3) var(--s4);margin-bottom:var(--s4)}.seen h3{color:var(--gold);margin-bottom:var(--s2)}.seen p{font:var(--sub)}.seen ul{list-style:none;padding:0}.seen li{padding:var(--s2) 0}.seen li+li{border-top:1px solid var(--rule)}.seen li p{margin-top:var(--s1)}
+dl+.seen{margin-top:var(--s4)}.seen{border:1px solid var(--gold);border-radius:12px;padding:var(--s3) var(--s4);margin-bottom:var(--s4)}.seen h3{color:var(--gold);margin-bottom:var(--s2)}.seen p{font:var(--sub)}.seen ul{list-style:none;padding:0}.seen li{padding:var(--s2) 0}.seen li+li{border-top:1px solid var(--rule)}.seen li p{margin-top:var(--s1)}
 #side{padding:var(--s4) var(--page) var(--s6);background:var(--deep)}
 /* 道のりを巡る向き */
 #way{display:flex;margin-bottom:var(--s2)}#way button{flex:1;min-height:3rem;padding:var(--s2);border:1px solid var(--gold);background:none}#way button:first-child{border-radius:1.5rem 0 0 1.5rem}#way button:last-child{border-radius:0 1.5rem 1.5rem 0;border-left:0}#way button[aria-pressed=true]{background:var(--ink);color:var(--sumi);font-weight:700}.steps{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s4)}.steps .next{margin-top:0}
