@@ -51,7 +51,7 @@ main{position:relative;display:grid;grid-template-columns:minmax(0,1fr);max-widt
 .hang svg{display:block;position:absolute}.cap{position:absolute;left:0;right:0;bottom:0;text-align:center;font:700 34px/1 var(--min);color:var(--ink)}.cap small{font-size:24px;font-weight:500;margin-left:16px;color:var(--soft)}
 /* 広がりの図 */
 #east text{font-family:var(--min)}#east .g{cursor:pointer}#east .g text{font-weight:700;fill:var(--sumi);text-anchor:middle}
-#east .e{fill:none;stroke:var(--line);stroke-width:1.3;opacity:.2}#east .rim{font-weight:800;fill:var(--moon);font-size:33px;text-anchor:middle}#east .pl{font-weight:800;fill:var(--sumi);text-anchor:middle}
+#east .e{fill:none;stroke:var(--line);stroke-width:1.3;opacity:.2}#east .rim{font-weight:800;fill:var(--moon);font-size:33px;text-anchor:middle}#east .an{font-weight:800;fill:var(--moon);text-anchor:middle}#east .pl{font-weight:800;fill:var(--sumi);text-anchor:middle}
 #east .on .g{opacity:.2}#east .on .g.hit{opacity:1}#east .on .e{opacity:.03}#east .on .e.hit{opacity:1;stroke-width:5;stroke:var(--c);stroke-dasharray:var(--d,none);stroke-linecap:round}#east .g.sel circle:first-child{fill:var(--gold)}
 /* 道のりの図。離れて見るときは場面の名前、近づくと円の名前を出す */
 #west text{font-family:var(--min);text-anchor:middle;fill:var(--sumi);font-weight:800}#west .st{fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
@@ -60,6 +60,8 @@ main{position:relative;display:grid;grid-template-columns:minmax(0,1fr);max-widt
 #west .on .d,#west .on .hub{opacity:.25}#west .on .hit{opacity:1}#west .far.on .c:not(.has) .big{opacity:.35}#west .far.on .hit circle,#west .hit.sel circle{fill:var(--gold)}#west .c.now .bd{stroke:var(--focus);stroke-width:9}
 /* 広がりを見ているあいだは、道のりを巡るためのボタン（向き、場面、前、次へ）を出さない */
 main[data-view=hirogari] :is(#way,#scenes,.steps,.next,[data-way]){display:none!important}
+/* 広がりの図をまとめて光らせるボタンは、道のりだけを見ているあいだは出さない */
+main[data-view=michinori] #glow,#glow[hidden]{display:none}
 /* 説明 */
 dl+.seen{margin-top:var(--s4)}.seen{border:1px solid var(--gold);border-radius:12px;padding:var(--s3) var(--s4);margin-bottom:var(--s4)}.seen h3{color:var(--gold);margin-bottom:var(--s2)}.seen p{font:var(--sub)}.seen ul{list-style:none;padding:0}.seen li{padding:var(--s2) 0}.seen li+li{border-top:1px solid var(--rule)}.seen li p{margin-top:var(--s1)}
 #side{padding:var(--s4) var(--page) var(--s6);background:var(--deep)}
@@ -75,11 +77,13 @@ dl+.seen{margin-top:var(--s4)}.seen{border:1px solid var(--gold);border-radius:1
 #card dt{font:var(--sub);color:var(--soft);display:flex;align-items:center;gap:var(--s2)}
 #card dt i{width:26px;height:0;border-top:4px solid}#card dd{margin:var(--s1) 0 0;display:flex;flex-wrap:wrap;gap:var(--s3)}
 @media(min-width:52.5em){main{grid-template-columns:minmax(0,1fr) 20rem;padding:0 var(--page);gap:var(--s5)}#stage,#side{height:calc(100vh - var(--top,120px));min-height:320px;border-radius:16px}#side{padding:var(--s4);overflow-y:auto}.row{flex-wrap:wrap}#stage #turn{left:auto;right:var(--s3);transform:none}}@media(min-width:75em){main{grid-template-columns:minmax(0,1fr) 26rem}#where,#stage #turn{max-width:11rem}}
+/* 360度では場面のボタンと並ぶので、1行にして横に送る。説明が下へ押し出されないようにするため */
+main[data-view=hall] #glow{flex-wrap:nowrap}
 /* 狭い画面で選んだとき（main.docked）。図を上、説明を下に置き、窓いっぱいに見せる。横向きでは左右に置く。並べるかどうかは JS が決める */
 .shut,.bk .next,.bk i{display:none}.bk i{font-style:normal}main.docked{--cut:min(105vw,52vh)}@supports (height:1svh){main.docked{--cut:min(105vw,52svh)}}
 .docked #stage{position:fixed;z-index:5;left:0;top:0;width:100%;height:var(--cut);min-height:0;max-height:none;border-radius:0;background-color:var(--bg)}.docked #side{position:fixed;z-index:5;left:0;right:0;top:var(--cut);bottom:0;height:auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-radius:0;border-top:1px solid var(--gold);padding:0 var(--page) var(--s5)}.docked .bk{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:var(--s2);background:var(--deep)}.docked .shut{display:block;flex:none;margin-left:auto;padding:var(--s1)}.docked .shut{min-width:var(--target);border-color:var(--gold)}
 @media(orientation:landscape) and (max-height:30em){.docked #stage{width:50%;height:100%}.docked #side{left:50%;top:0;border-top:0;border-left:1px solid var(--gold)}}
-.docked .bk{padding:var(--s2) 0;margin:0}.docked #stage #fit,.docked #where span,.docked .bk span,.docked #scenes,.docked #way{display:none}.docked .bk .chip{min-width:var(--target);padding-inline:var(--s3)}.docked .bk i{display:inline}.docked .bk .next{display:block;margin:0}
+.docked .bk{padding:var(--s2) 0;margin:0}.docked #stage #fit,.docked #where span,.docked .bk span,.docked #scenes,.docked #glow,.docked #way{display:none}.docked .bk .chip{min-width:var(--target);padding-inline:var(--s3)}.docked .bk i{display:inline}.docked .bk .next{display:block;margin:0}
 @media(max-width:20em){.docked .bk{position:static;gap:var(--s1)}.docked .bk .chip{padding-inline:var(--s2)}.docked #stage #turn,.docked #where{display:none}.docked #stage{height:var(--cut)}}
 /* 名前から探す、注記 */
 .low{max-width:1400px;margin:auto;padding:var(--s6) var(--page) var(--s7)}.low h2{margin-bottom:var(--s3)}
